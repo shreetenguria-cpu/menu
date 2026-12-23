@@ -1,349 +1,388 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Shreeji Menu</title>
-<meta name="theme-color" content="#ff6b5a">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Shreeji Cafe | Digital Menu</title>
+  
+  <!-- Google Fonts: Playfair Display for elegance & Poppins for clean readability -->
+  <link rel="preconnect" href="https://googleapis.com">
+  <link rel="preconnect" href="https://gstatic.com" crossorigin>
+  <link href="https://googleapis.com" rel="stylesheet">
 
-<style>
-:root{--accent:#ff6b5a;}
-body{margin:0;font-family:system-ui;background:#f3f4f6;display:flex;justify-content:center;}
-.app{width:100%;max-width:440px;min-height:100vh;background:#fff;box-shadow:0 0 20px rgba(0,0,0,.15);}
+  <style>
+    :root {
+      --bg-cream: #F6F7F3;
+      --sage-light: #E4ECE5;
+      --sage-primary: #4A634E;
+      --sage-dark: #2C3E2E;
+      --gold-primary: #C59B27;
+      --gold-light: #E2C26B;
+      --text-main: #232B24;
+      --text-muted: #5F6D61;
+      --card-bg: #FFFFFF;
+      --border-subtle: rgba(197, 155, 39, 0.25);
+    }
 
-.header{text-align:center;padding:12px;background:#fff7ed;}
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
 
-/* BUTTON STATES */
-.checkout {
-  position: relative;
-  overflow: hidden;
-  transition: transform 0.2s ease;
-}
-.checkout:active { transform: scale(0.97); }
+    body {
+      font-family: 'Poppins', sans-serif;
+      background-color: var(--bg-cream);
+      color: var(--text-main);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
 
-.checkout.loading{
-  background:#999 !important;
-  pointer-events:none;
-}
-.checkout.loading::after{
-  content:"🍳 Sending...";
-  position:absolute;inset:0;
-  display:flex;align-items:center;justify-content:center;
-  background:rgba(0,0,0,.25);
-}
+    /* Header Section */
+    header {
+      background: linear-gradient(135deg, var(--sage-dark) 0%, var(--sage-primary) 100%);
+      color: #FFFFFF;
+      text-align: center;
+      padding: 3.5rem 1.5rem 2.75rem;
+      border-bottom: 4px solid var(--gold-primary);
+      position: relative;
+    }
 
-.checkout.success{
-  background:#16a34a !important;
-}
+    .brand-tag {
+      font-size: 0.75rem;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      color: var(--gold-light);
+      margin-bottom: 0.5rem;
+      display: block;
+      font-weight: 500;
+    }
 
-/* CART POP */
-@keyframes cartPop{
-  0%{transform:scale(1)}
-  50%{transform:scale(1.2)}
-  100%{transform:scale(1)}
-}
-#cartBtn.pop{animation:cartPop .35s ease;}
+    header h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: 2.75rem;
+      font-weight: 700;
+      letter-spacing: 1px;
+      margin-bottom: 0.5rem;
+      color: #FFFFFF;
+    }
 
-/* TABLE STATUS (kept for logic but hidden) */
-.table-grid{display:none;}
+    header p {
+      font-size: 0.95rem;
+      color: var(--sage-light);
+      max-width: 500px;
+      margin: 0 auto;
+      font-weight: 300;
+    }
 
-/* MENU */
-.pills{display:flex;gap:8px;overflow-x:auto;padding:10px;}
-.pill{padding:6px 12px;background:#fef3c7;border-radius:999px;font-size:12px;cursor:pointer;}
-.pill.active{background:var(--accent);color:white;}
+    .divider-ornament {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      margin-top: 1.25rem;
+    }
 
-.section{padding:10px 14px;font-weight:700;}
+    .divider-ornament span {
+      height: 1px;
+      width: 50px;
+      background-color: var(--gold-light);
+      opacity: 0.6;
+    }
 
-.item{
- display:flex;
- gap:10px;
- padding:10px 14px;
- margin:6px 10px;
- border-radius:16px;
- background:#fff;
- box-shadow:0 6px 14px rgba(0,0,0,.06);
-}
+    .divider-ornament i {
+      color: var(--gold-light);
+      font-style: normal;
+      font-size: 1rem;
+    }
 
-.item img{
- width:64px;height:64px;border-radius:10px;object-fit:cover;
- background:linear-gradient(90deg,#eee,#f5f5f5,#eee);
- background-size:400% 100%;
- animation:shimmer 1.2s infinite;
-}
-@keyframes shimmer{100%{background-position:-100%}}
+    /* Sticky Category Navigation */
+    .nav-wrapper {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(246, 247, 243, 0.95);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border-subtle);
+      padding: 0.85rem 1rem;
+    }
 
-.price{color:var(--accent);font-weight:700;}
-.btn{padding:6px 10px;border-radius:10px;border:none;font-size:12px;}
-.add{background:var(--accent);color:white;}
+    .category-tabs {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 0.6rem;
+      max-width: 900px;
+      margin: 0 auto;
+    }
 
-/* CART */
-#cartBtn{
- position:fixed;bottom:20px;right:16px;
- background:var(--accent);color:white;
- width:60px;height:60px;border-radius:50%;
- display:flex;align-items:center;justify-content:center;font-size:22px;
-}
-#badge{
- position:absolute;top:-6px;right:-6px;
- background:red;color:white;
- width:22px;height:22px;border-radius:50%;
- display:none;align-items:center;justify-content:center;font-size:12px;
-}
+    .tab-btn {
+      background: transparent;
+      border: 1px solid var(--sage-primary);
+      color: var(--sage-dark);
+      padding: 0.45rem 1.1rem;
+      border-radius: 50px;
+      font-family: 'Poppins', sans-serif;
+      font-size: 0.85rem;
+      font-weight: 500;
+      cursor: pointer;
+      transition: all 0.25s ease;
+    }
 
-/* KITCHEN BUTTON */
-#kitchenBtn{
- position:fixed;bottom:90px;right:16px;
- background:#111;color:white;
- width:60px;height:60px;border-radius:50%;
- display:flex;align-items:center;justify-content:center;font-size:22px;
-}
+    .tab-btn:hover {
+      background: var(--sage-light);
+    }
 
-/* CART MODAL */
-#cartModal{
- position:fixed;inset:0;
- background:rgba(0,0,0,.6);
- display:none;
- align-items:center;
- justify-content:center;
-}
-#cartBox{
- width:90%;
- max-width:360px;
- background:white;
- border-radius:20px;
- padding:16px;
-}
+    .tab-btn.active {
+      background: var(--sage-dark);
+      color: var(--gold-light);
+      border-color: var(--sage-dark);
+      box-shadow: 0 4px 10px rgba(44, 62, 46, 0.15);
+    }
 
-/* CONFETTI */
-.confetti-piece{
- position:fixed;
- width:8px;height:8px;
- border-radius:50%;
- top:60%;
- animation:fall 2s linear forwards;
-}
-@keyframes fall{
- 0%{transform:translateY(0) rotate(0deg);opacity:1;}
- 100%{transform:translateY(-350px) rotate(360deg);opacity:0;}
-}
-</style>
+    /* Main Container */
+    main {
+      max-width: 960px;
+      margin: 2.5rem auto;
+      padding: 0 1.25rem;
+    }
+
+    .menu-section {
+      margin-bottom: 3rem;
+      animation: fadeIn 0.4s ease;
+    }
+
+    .menu-section.hidden {
+      display: none;
+    }
+
+    .section-header {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .section-header h2 {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.75rem;
+      color: var(--sage-dark);
+      white-space: nowrap;
+    }
+
+    .section-line {
+      height: 1px;
+      width: 100%;
+      background: linear-gradient(90deg, var(--gold-primary), transparent);
+    }
+
+    /* Menu Grid & Cards */
+    .menu-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
+      gap: 1.25rem;
+    }
+
+    .menu-card {
+      background: var(--card-bg);
+      border: 1px solid var(--border-subtle);
+      border-radius: 12px;
+      padding: 1.35rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .menu-card::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 4px;
+      height: 100%;
+      background: var(--sage-primary);
+      transition: background 0.2s ease;
+    }
+
+    .menu-card:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 10px 24px rgba(44, 62, 46, 0.08);
+    }
+
+    .menu-card:hover::before {
+      background: var(--gold-primary);
+    }
+
+    .item-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 0.75rem;
+      margin-bottom: 0.5rem;
+    }
+
+    .item-title {
+      font-weight: 600;
+      font-size: 1.05rem;
+      color: var(--sage-dark);
+    }
+
+    .item-price {
+      font-weight: 600;
+      font-size: 1.05rem;
+      color: var(--gold-primary);
+      white-space: nowrap;
+    }
+
+    .item-desc {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      margin-bottom: 0.85rem;
+    }
+
+    .item-meta {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      margin-top: auto;
+    }
+
+    .veg-badge {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 16px;
+      height: 16px;
+      border: 1.5px solid #2E7D32;
+      border-radius: 3px;
+    }
+
+    .veg-badge::after {
+      content: "";
+      width: 8px;
+      height: 8px;
+      background-color: #2E7D32;
+      border-radius: 50%;
+    }
+
+    .tag {
+      font-size: 0.7rem;
+      font-weight: 500;
+      padding: 0.15rem 0.55rem;
+      border-radius: 4px;
+      background: var(--sage-light);
+      color: var(--sage-dark);
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+
+    .tag.gold {
+      background: rgba(197, 155, 39, 0.15);
+      color: #9A7512;
+    }
+
+    /* Footer */
+    footer {
+      background-color: var(--sage-dark);
+      color: var(--sage-light);
+      text-align: center;
+      padding: 2.5rem 1.25rem;
+      margin-top: 4rem;
+      border-top: 3px solid var(--gold-primary);
+      font-size: 0.85rem;
+    }
+
+    footer h3 {
+      font-family: 'Playfair Display', serif;
+      color: var(--gold-light);
+      font-size: 1.35rem;
+      margin-bottom: 0.4rem;
+    }
+
+    footer p {
+      opacity: 0.85;
+      margin-bottom: 0.3rem;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @media (max-width: 600px) {
+      header h1 { font-size: 2.15rem; }
+      .category-tabs { justify-content: flex-start; overflow-x: auto; flex-wrap: nowrap; padding-bottom: 4px; }
+      .tab-btn { flex-shrink: 0; }
+    }
+  </style>
 </head>
-
 <body>
 
-<div class="app">
-<div class="header">
-  <img src="logo.png" style="height:60px;display:block;margin:0 auto 6px">
-  <h3 style="margin:0">Shreeji Cafe & Restaurant</h3>
-</div>
-
-<div class="pills" id="pills"></div>
-<div id="menu"></div>
-</div>
-
-<a href="kitchen.html" target="_blank" id="kitchenBtn">👨‍🍳</a>
-
-<div id="cartBtn" onclick="openCart()">🛒<div id="badge">0</div></div>
-
-<!-- SUCCESS LOADER -->
-<div id="loader" style="
- display:none;
- position:fixed;
- inset:0;
- background:rgba(0,0,0,0.85);
- align-items:center;
- justify-content:center;
- flex-direction:column;
- z-index:999;
- text-align:center;
- color:white;
-">
-
-<div id="checkmark" style="
- width:90px;height:90px;border-radius:50%;
- border:4px solid #16a34a;
- display:flex;align-items:center;justify-content:center;
- font-size:50px;color:#16a34a;
- transform:scale(0);
- transition:transform .4s ease;
- margin-bottom:10px;">✔</div>
-
-<img src="https://i.pinimg.com/originals/3f/2a/12/3f2a12ba15f5d2566553254b4a75f37c.gif"
- style="width:120px;border-radius:16px;margin-bottom:10px">
-
-<div style="font-size:20px;font-weight:700">🍽️ Order Received!</div>
-<div id="kotDisplay" style="font-size:16px;margin-top:6px;color:#ffd700">KOT: —</div>
-</div>
-
-<div id="cartModal" onclick="if(event.target===this)closeCart()">
- <div id="cartBox">
-  <h3>Your Order</h3>
-  <label>Table:</label>
-  <select id="tableNo" style="width:100%;padding:8px;border-radius:10px;">
-    <option value="">Select table</option>
-  </select>
-
-  <div id="cartList"></div>
-  <div id="cartTotal" style="font-weight:700;margin-top:8px"></div>
-
-  <button class="checkout" onclick="checkout()">Send to Kitchen</button>
- </div>
-</div>
-
-<audio id="voice"
- src="https://actions.google.com/sounds/v1/cartoon/clang_and_wobble.ogg"></audio>
-
-<audio id="voiceText"
- src="https://actions.google.com/sounds/v1/voice/alert.ogg"></audio>
-
-<script>
-const BACKEND="https://script.google.com/macros/s/AKfycbwdnLe_6HRzuSmB72wMCkwPv3wiATPxxyQet_6RU2VFWus5iFm9MfO24O-9p0D_d3qX/exec";
-const API="https://script.google.com/macros/s/AKfycbzxBSxMEch_tdDUbTEEtzngBQWHRI83Ce8HELgA-GDjCG63drp0tSaDAAODACeFpwk4/exec";
-const BOT="8568547875:AAHK7SDOSKUMdnICtcPEvHRIz7WlnEXNFio";
-const CHAT="-5139522761";
-
-const isQR=new URLSearchParams(location.search).get("qr")==="1";
-let items=[], cart={};
-
-// fill tables
-for(let i=1;i<=20;i++) tableNo.innerHTML+=`<option>${i}</option>`;
-
-fetch(API).then(r=>r.json()).then(d=>{items=d.items;initMenu(items);});
-
-/* MENU */
-function initMenu(list){
- const cats=[...new Set(list.map(i=>i.category))];
- pills.innerHTML="";
- cats.forEach((c,i)=>{
-  const p=document.createElement("div");
-  p.className="pill"+(i===0?" active":"");
-  p.textContent=c;
-  p.onclick=()=>filter(c,p);
-  pills.appendChild(p);
- });
- render(list);
-}
-
-function filter(cat,p){
- document.querySelectorAll(".pill").forEach(x=>x.classList.remove("active"));
- p.classList.add("active");
- render(items.filter(i=>i.category===cat));
-}
-
-function render(list){
- menu.innerHTML="";
- let cur="";
- list.forEach(i=>{
-  if(i.category!==cur){cur=i.category;menu.innerHTML+=`<div class="section">${cur}</div>`;}
-  const price=isQR?Math.round(i.price/2):i.price;
-  const img=`https://images.weserv.nl/?url=${encodeURIComponent(i.image)}&w=200&h=200&fit=cover`;
-  menu.innerHTML+=`
-   <div class="item">
-    <img data-src="${img}" class="lazy">
-    <div style="flex:1">
-     <b>${i.name}</b>
-     <div class="price">₹${price}${isQR?` <s>₹${i.price}</s>`:""}</div>
-     <button class="btn add" onclick="addToCart('${i.name}',${price})">Add</button>
+  <header>
+    <span class="brand-tag">Pure Vegetarian &bull; Freshly Brewed</span>
+    <h1>Shreeji Cafe</h1>
+    <p>Artisanal coffees, comforting street classics, and handcrafted beverages served with warmth.</p>
+    <div class="divider-ornament">
+      <span></span>
+      <i>&#10022;</i>
+      <span></span>
     </div>
-   </div>`;
- });
- initLazy();
-}
+  </header>
 
-/* CART */
-function addToCart(n,p){
- cart[n]=cart[n]||{qty:0,price:p};
- cart[n].qty++;
- cartBtn.classList.add("pop");
- setTimeout(()=>cartBtn.classList.remove("pop"),350);
- updateBadge();
-}
+  <nav class="nav-wrapper" aria-label="Menu Categories">
+    <div class="category-tabs">
+      <button class="tab-btn active" data-filter="all">All Items</button>
+      <button class="tab-btn" data-filter="beverages">Hot &amp; Cold Brews</button>
+      <button class="tab-btn" data-filter="snacks">Quick Bites</button>
+      <button class="tab-btn" data-filter="mains">Hearty Plates</button>
+      <button class="tab-btn" data-filter="desserts">Sweet Treats</button>
+    </div>
+  </nav>
 
-function updateBadge(){
- const c=Object.values(cart).reduce((a,b)=>a+b.qty,0);
- if(c){badge.style.display="flex";badge.innerText=c;}
- else badge.style.display="none";
-}
+  <main>
+    <!-- Beverages Section -->
+    <section class="menu-section" data-category="beverages">
+      <div class="section-header">
+        <h2>Hot &amp; Cold Brews</h2>
+        <div class="section-line"></div>
+      </div>
+      <div class="menu-grid">
+        <article class="menu-card">
+          <div>
+            <div class="item-top">
+              <h3 class="item-title">Shreeji Special Kullad Chai</h3>
+              <span class="item-price">&#8377;60</span>
+            </div>
+            <p class="item-desc">Slow-brewed Assam tea infused with crushed cardamom, ginger, and saffron, served in an earthen clay cup.</p>
+          </div>
+          <div class="item-meta">
+            <span class="veg-badge" title="100% Vegetarian"></span>
+            <span class="tag gold">Bestseller</span>
+          </div>
+        </article>
 
-function openCart(){
- cartList.innerHTML="";let t=0;
- for(let k in cart){
-  let r=cart[k].qty*cart[k].price;
-  t+=r;
-  cartList.innerHTML+=`<div>${k} × ${cart[k].qty} — ₹${r}</div>`;
- }
- cartTotal.innerText="Total ₹"+t;
- cartModal.style.display="flex";
-}
+        <article class="menu-card">
+          <div>
+            <div class="item-top">
+              <h3 class="item-title">Classic Cold Coffee</h3>
+              <span class="item-price">&#8377;140</span>
+            </div>
+            <p class="item-desc">Rich Chikmagalur espresso blended smooth with chilled milk, vanilla bean, and a drizzle of dark chocolate.</p>
+          </div>
+          <div class="item-meta">
+            <span class="veg-badge" title="100% Vegetarian"></span>
+            <span class="tag">Chilled</span>
+          </div>
+        </article>
 
-function closeCart(){cartModal.style.display="none";}
-
-/* CONFETTI */
-function launchConfetti(){
- for(let i=0;i<60;i++){
-  const c=document.createElement("div");
-  c.className="confetti-piece";
-  c.style.left=Math.random()*100+"vw";
-  c.style.background=["#ff6b5a","#16a34a","#ffd700","#3b82f6"][Math.floor(Math.random()*4)];
-  document.body.appendChild(c);
-  setTimeout(()=>c.remove(),2000);
- }
-}
-
-/* CHECKOUT */
-async function checkout(){
- const btn=document.querySelector(".checkout");
- loader.style.display="flex";
- btn.classList.add("loading");
-
- const table=tableNo.value;
- if(!table){alert("Select table");loader.style.display="none";btn.classList.remove("loading");return;}
- if(!Object.keys(cart).length){alert("Cart empty");loader.style.display="none";btn.classList.remove("loading");return;}
-
- let lines="",sub=0;
- for(let k in cart){let r=cart[k].qty*cart[k].price;sub+=r;lines+=`• ${k} x${cart[k].qty} = ₹${r}\n`;}
- const tax=Math.round(sub*0.05),srv=Math.round(sub*0.03),total=sub+tax+srv;
-
- const text=`🧾 NEW KOT\nTable:${table}\n\n${lines}\nSubtotal ₹${sub}\nTax ₹${tax}\nService ₹${srv}\nTOTAL ₹${total}`;
-
- const res=await fetch(BACKEND,{
-  method:"POST",
-  headers:{"Content-Type":"text/plain"},
-  body:JSON.stringify({table,waiter:"N/A",order:cart,subtotal:sub,tax,service:srv,total,via:isQR?"QR":"Normal",text})
- }).then(r=>r.json());
-
- // Success effects
- kotDisplay.innerText="KOT: "+res.kot;
- voice.play(); voiceText.play();
- setTimeout(()=>checkmark.style.transform="scale(1)",300);
- setTimeout(launchConfetti,500);
-
- await fetch(`https://api.telegram.org/bot${BOT}/sendMessage`,{
-  method:"POST",
-  headers:{"Content-Type":"application/json"},
-  body:JSON.stringify({chat_id:CHAT,text:text+"\n"+res.kot})
- });
-
- btn.classList.remove("loading");
- btn.classList.add("success");
- btn.innerText="✅ Order Sent";
-
- setTimeout(()=>{
-  btn.classList.remove("success");
-  btn.innerText="Send to Kitchen";
-  loader.style.display="none";
-  checkmark.style.transform="scale(0)";
- },2500);
-
- cart={}; updateBadge(); closeCart();
-}
-
-/* LAZY */
-function initLazy(){
- const o=new IntersectionObserver(e=>e.forEach(x=>{
-  if(x.isIntersecting){x.target.src=x.target.dataset.src;o.unobserve(x.target);}
- }),{rootMargin:"300px"});
- document.querySelectorAll("img.lazy").forEach(i=>o.observe(i));
-}
-</script>
-</body>
-</html>
+        <article class="menu-card">
+          <div>
+            <div class="item-top">
+              <h3 class="item-title">Rose &amp; Pistachio Matcha</h3>
+              <span class="item-price">&#8377;180</span>
+            </div>
+            <p class="item-desc">Ceremonial green tea whisked with steamed milk, organic rose water, and crushed roasted pistachios.</p>
+          </div>
